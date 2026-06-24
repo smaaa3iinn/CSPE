@@ -4,6 +4,8 @@ Prototype couplant **visualisation immersive (2D / 3D / VR)** et **agent IA conv
 
 > Projet Étudiant P26 — *Couplage de la visualisation immersive avec une architecture agentique IA pour une interaction voice-to-command dédiée à l'exploration d'un graphe complexe de réseau de transport* — Université de Technologie de Troyes (UTT).
 
+![Carte 2D du réseau métro Île-de-France](docs/images/carte-2d.jpeg)
+
 **Exemples de commandes :** « Itinéraire de Châtelet à République », « Montre les arrêts autour de la gare de Lyon », « Passe en vue 3D », « Prochains départs de la ligne 11 ».
 
 ## Fonctionnalités
@@ -104,12 +106,12 @@ CSPE/
 ├── src/
 │   ├── core/                 # Graphe GTFS (NetworkX), requêtes, stations, POI
 │   ├── viz/                  # Génération des cartes Mapbox
-│   ├── agent/                # Routeur d'intentions
 │   └── work/atlas/           # Agent Atlas (sous-module)
 ├── viewers/graphxr/          # Next.js 16 + Babylon.js + WebXR
-├── scripts/                  # Reconstruction des données, diagnostics, tests live
+├── scripts/                  # Construction des données, diagnostics, tests live
 ├── tests/                    # Tests Python
-├── docs/                     # Documentation technique et rapport
+├── docs/                     # Documentation technique, rapport, spec GTFS
+│   └── images/               # Captures d'écran
 ├── proxy-vr.js               # Reverse proxy pour le mode casque
 └── run_web_app.ps1           # Lanceur de la stack complète
 ```
@@ -195,6 +197,7 @@ cd frontend; npm test
 - [docs/DISPLAY_SESSION_ARCHITECTURE.md](docs/DISPLAY_SESSION_ARCHITECTURE.md) — Synchronisation des affichages
 - [docs/LOCAL_PLANNER.md](docs/LOCAL_PLANNER.md) — Planificateur local de l'agent
 - [docs/RAPPORT_PE_CSPE_ATLAS.pdf](docs/RAPPORT_PE_CSPE_ATLAS.pdf) — Rapport du projet
+- [docs/opendata_gtfs.pdf](docs/opendata_gtfs.pdf) — Spécification des fichiers GTFS IDFM (comprendre les données)
 
 ## Auteur
 
