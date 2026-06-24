@@ -79,10 +79,10 @@ flowchart LR
   User["Navigateur / Meta Quest"] --> FE["Frontend React :5173"]
   FE -->|/api| BE["Backend FastAPI :8787"]
   FE -->|iframe| GX["GraphXR 3D/VR :3000"]
-  BE <-->|chat / outils| AT["Atlas (agent IA) :5055"]
+  BE <-->|"chat / outils"| AT["Atlas (agent IA) :5055"]
   BE --> CORE["Core Python : graphe GTFS, routage, POI, Mapbox"]
-  BE -->|commandes UI (SSE)| FE
-  GX -->|sessions 3D| BE
+  BE -->|"commandes UI (SSE)"| FE
+  GX -->|"sessions 3D"| BE
 ```
 
 Atlas ne pilote jamais le navigateur directement : ses outils appellent le backend, qui place des **commandes UI** dans une file consommée par le frontend.
