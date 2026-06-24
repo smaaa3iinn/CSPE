@@ -121,9 +121,8 @@ The product shell is the **single HTTP entry point** for the browser. Atlas tool
 | `scripts/` | **Current** | Planner stress tests, transport tests |
 | `tests/` | **Current** | Unit/integration tests |
 | `docs/` | **Current** | Additional documentation |
-| `build_data_layers.py`, `build_geometry_layers.py` | **Current** | Offline data builders |
+| `scripts/build_data_layers.py`, `scripts/build_geometry_layers.py` | **Current** | Offline data builders |
 | `run_web_app.ps1` | **Current** | Full-stack dev startup |
-| `A25-iviz-main/` | **Legacy reference** | Old iviz copy; not wired to startup |
 | `cspe_api/` | **Removed** | Not present in tree (was deleted) |
 | `app/` (Streamlit) | **Removed** | Not present; git history shows deleted `app/app.py` |
 
@@ -714,7 +713,6 @@ POST /api/transport/map
 ### Viewer stack
 
 - **`viewers/graphxr/`** — Next.js + Babylon.js (`GraphSceneWeb.tsx`) + WebXR (`GraphSceneXR.tsx`)
-- **Legacy:** `A25-iviz-main/` — reference only
 
 ### Limitations
 

@@ -202,8 +202,11 @@ cd frontend; npm test
 - [docs/PROJECT_FULL_TECHNICAL_OVERVIEW.md](docs/PROJECT_FULL_TECHNICAL_OVERVIEW.md) — Vue technique complète
 - [docs/DISPLAY_SESSION_ARCHITECTURE.md](docs/DISPLAY_SESSION_ARCHITECTURE.md) — Synchronisation des affichages
 - [docs/LOCAL_PLANNER.md](docs/LOCAL_PLANNER.md) — Planificateur local de l'agent
-- [docs/RAPPORT_PE_CSPE_ATLAS.pdf](docs/RAPPORT_PE_CSPE_ATLAS.pdf) — Rapport du projet
 - [docs/opendata_gtfs.pdf](docs/opendata_gtfs.pdf) — Spécification des fichiers GTFS IDFM (comprendre les données)
+
+## Crédits
+
+Le viewer 3D / VR (`viewers/graphxr/`) est adapté du viewer du projet A25-iviz (Babylon.js + WebXR), étendu ici pour le graphe de transport, la synchronisation avec la carte et le mode casque.
 
 ## Auteur
 
