@@ -11,3 +11,6 @@ build/
 data/
 logs/*.log
 logs/*.log.*
+# Local tooling and secrets
+.vscode/
+ngrok.yml
