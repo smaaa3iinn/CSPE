@@ -1,0 +1,27 @@
+Copyright (c) 2026 Ismail Khouna (https://github.com/smaaa3iinn)
+All rights reserved.
+
+This repository and its contents (source code, documentation, images and other
+files) are the property of the copyright holder. The repository is published
+for viewing only.
+
+No permission is granted to copy, modify, merge, publish, distribute,
+sublicense, sell, or otherwise use any part of this repository, in whole or in
+part, without prior written permission from the copyright holder. Viewing the
+code on GitHub and creating forks within GitHub as allowed by the GitHub Terms
+of Service does not grant any other right.
+
+Third-party material
+--------------------
+- viewers/graphxr/ is adapted from the A25-iviz viewer. The original parts of
+  that code remain subject to the rights and terms of their authors.
+- GTFS transport data and docs/opendata_gtfs.pdf are provided by
+  Ile-de-France Mobilites and remain subject to their own terms.
+- Third-party libraries are used under their respective licences.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF THIS SOFTWARE.
+
+For permission requests, contact the copyright holder through GitHub:
+https://github.com/smaaa3iinn

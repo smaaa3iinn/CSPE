@@ -208,6 +208,10 @@ cd frontend; npm test
 
 Le viewer 3D / VR (`viewers/graphxr/`) est adapté du viewer du projet A25-iviz (Babylon.js + WebXR), étendu ici pour le graphe de transport, la synchronisation avec la carte et le mode casque.
 
+## Licence
+
+© 2026 Ismail Khouna — Tous droits réservés. Ce dépôt est publié en consultation uniquement ; toute copie, modification ou réutilisation nécessite une autorisation écrite. Voir [LICENSE](LICENSE).
+
 ## Auteur
 
 **Ismail KHOUNA** — Projet Étudiant CSPE, UTT
