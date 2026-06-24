@@ -163,7 +163,7 @@ Vous pouvez continuer à utiliser `http://127.0.0.1:5173`, mais en mode `-QuestV
 
 ## 6. Interface principale
 
-![Interface principale — carte 2D et agent Atlas](docs/images/interface.jpg)
+![Interface principale — carte 2D, itinéraire et agent Atlas](docs/images/itineraire-orly.webp)
 
 | Zone | Description |
 |------|-------------|
@@ -199,7 +199,7 @@ Atlas répond dans le panneau de droite. La carte ou GraphXR se met à jour **qu
 
 ## 8. Carte 2D
 
-![Carte 2D — réseau de transport](docs/images/carte-2d.jpeg)
+![Carte 2D — réseau de transport](docs/images/reseau-rail.webp)
 
 ### Types de vue (panneau *Visualization*)
 
@@ -237,7 +237,7 @@ Filtre le réseau affiché : **all**, **metro**, **rail**, **tram**, **bus**, **
 
 ## 9. Visualisation 3D avec GraphXR
 
-![Visualisation GraphXR — graphe 3D](docs/images/graphxr-3d.jpeg)
+![Visualisation GraphXR — graphe 3D](docs/images/graphe-3d.png)
 
 GraphXR sert à **explorer la structure du graphe** (nœuds = arrêts ou stations, liens = connexions du réseau), pas à remplacer la carte géographique.
 
