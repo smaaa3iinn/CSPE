@@ -4,7 +4,13 @@ Prototype couplant **visualisation immersive (2D / 3D / VR)** et **agent IA conv
 
 > Projet Étudiant P26 — *Couplage de la visualisation immersive avec une architecture agentique IA pour une interaction voice-to-command dédiée à l'exploration d'un graphe complexe de réseau de transport* — Université de Technologie de Troyes (UTT).
 
-![Carte 2D du réseau métro Île-de-France](docs/images/carte-2d.jpeg)
+![Itinéraire République → Aéroport d'Orly sur la carte 2D](docs/images/itineraire-orly.webp)
+
+| Graphe 3D / VR | Réseau ferré (RER / Transilien) |
+|:---:|:---:|
+| ![Graphe 3D du réseau métro avec l'itinéraire surligné](docs/images/graphe-3d.png) | ![Réseau ferré Île-de-France sur la carte 2D](docs/images/reseau-rail.webp) |
+| **Fiche station et POI à proximité** | **Carte 3D** |
+| ![Fiche station Louvres avec POI à proximité](docs/images/station-louvres.png) | ![Carte 3D des bâtiments autour de Bastille](docs/images/carte-3d.webp) |
 
 **Exemples de commandes :** « Itinéraire de Châtelet à République », « Montre les arrêts autour de la gare de Lyon », « Passe en vue 3D », « Prochains départs de la ligne 11 ».
 
