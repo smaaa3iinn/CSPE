@@ -7,7 +7,7 @@ import geopandas as gpd
 import pandas as pd
 
 
-PROJECT_ROOT = Path(__file__).resolve().parent
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATA_ROOT = PROJECT_ROOT / "data"
 
 RAW_GEOJSON = DATA_ROOT / "raw" / "geo" / "traces-des-lignes-de-transport-en-commun-idfm.geojson"
@@ -22,38 +22,37 @@ def ensure_dirs() -> None:
 
 
 def detect_mode_from_row(row: pd.Series) -> str:
-    rt = str(row.get("route_type", "")).strip().lower()
-
-    mapping = {
-        "bus": "bus",
-        "subway": "metro",
-        "rail": "rail",
-        "tram": "tram",
-        "cableway": "other",
-        "funicular": "other",
-    }
-
-    if rt in mapping:
-        return mapping[rt]
-
     text = " ".join([
-        str(row.get("networkname", "")),
-        str(row.get("operatorname", "")),
-        str(row.get("route_short_name", "")),
+        str(row.get("mode", "")),
+        str(row.get("type", "")),
+        str(row.get("route_type", "")),
+        str(row.get("transport_mode", "")),
+        str(row.get("reseau", "")),
+        str(row.get("network", "")),
+        str(row.get("nom_mode", "")),
+        str(row.get("mode_transport", "")),
+        str(row.get("name", "")),
+        str(row.get("route_name", "")),
         str(row.get("route_long_name", "")),
-        str(row.get("long_name_first", "")),
+        str(row.get("route_short_name", "")),
     ]).lower()
 
     if "tram" in text:
         return "tram"
-    if "metro" in text or "métro" in text or "subway" in text:
+    if "metro" in text or "métro" in text:
         return "metro"
     if any(x in text for x in ["rer", "transilien", "train", "rail", "sncf"]):
         return "rail"
     if "bus" in text:
         return "bus"
-
     return "other"
+
+
+def pick_first_existing(columns: list[str], candidates: list[str]) -> str | None:
+    for c in candidates:
+        if c in columns:
+            return c
+    return None
 
 
 def simplify_for_web(gdf: gpd.GeoDataFrame, tolerance: float = 0.00005) -> gpd.GeoDataFrame:
@@ -76,33 +75,47 @@ def main() -> None:
 
     gdf["mode_detected"] = gdf.apply(detect_mode_from_row, axis=1)
 
-    print("\nDetected mode counts:")
-    print(gdf["mode_detected"].value_counts(dropna=False))
+    cols = list(gdf.columns)
 
-    keep = [
-        "route_id",
-        "route_short_name",
-        "route_long_name",
-        "route_type",
-        "networkname",
-        "operatorname",
-        "mode_detected",
-        "geometry",
-    ]
+    route_id_col = pick_first_existing(cols, [
+        "route_id", "id_line", "idligne", "line_id", "objectid", "id"
+    ])
+    short_name_col = pick_first_existing(cols, [
+        "route_short_name", "short_name", "ligne", "line", "indice_lig", "code"
+    ])
+    long_name_col = pick_first_existing(cols, [
+        "route_long_name", "long_name", "nom_ligne", "name", "libelle", "nom"
+    ])
 
-    for c in keep:
-        if c not in gdf.columns:
-            gdf[c] = ""
+    print("Selected columns:")
+    print("route_id:", route_id_col)
+    print("short_name:", short_name_col)
+    print("long_name:", long_name_col)
+
+    keep = ["mode_detected", "geometry"]
+    for c in [route_id_col, short_name_col, long_name_col]:
+        if c and c not in keep:
+            keep.append(c)
 
     geo = gdf[keep].copy()
+
+    rename_map = {}
+    if route_id_col:
+        rename_map[route_id_col] = "route_id"
+    if short_name_col:
+        rename_map[short_name_col] = "route_short_name"
+    if long_name_col:
+        rename_map[long_name_col] = "route_long_name"
+
+    geo = geo.rename(columns=rename_map)
+
+    for c in ["route_id", "route_short_name", "route_long_name"]:
+        if c not in geo.columns:
+            geo[c] = ""
 
     geo["route_id"] = geo["route_id"].fillna("").astype(str)
     geo["route_short_name"] = geo["route_short_name"].fillna("").astype(str)
     geo["route_long_name"] = geo["route_long_name"].fillna("").astype(str)
-    geo["route_type"] = geo["route_type"].fillna("").astype(str)
-    geo["networkname"] = geo["networkname"].fillna("").astype(str)
-    geo["operatorname"] = geo["operatorname"].fillna("").astype(str)
-
     geo["route_label"] = geo["route_short_name"]
     geo.loc[geo["route_label"].str.strip() == "", "route_label"] = geo["route_long_name"]
 
@@ -121,6 +134,7 @@ def main() -> None:
 
         print(f"Processing {mode}: {len(sub)} features")
 
+        # optional simplification for lighter runtime files
         sub_simple = simplify_for_web(sub, tolerance=0.00005)
 
         out_geojson = DERIVED_MAPS / f"{mode}.network.geojson"
